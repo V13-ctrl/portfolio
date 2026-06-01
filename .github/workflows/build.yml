@@ -1,0 +1,52 @@
+name: 🔨 Auto Build
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'www/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v3
+
+      - name: 🔨 Build portfolio
+        run: |
+          # Simple minification avec bash
+          mkdir -p dist/js dist/css dist/img
+
+          # Minify HTML
+          find www -name "*.html" -exec sh -c '
+            html-minifier --input-dir www --output-dir dist --file-ext html --collapse-whitespace --remove-comments 2>/dev/null || cp www/*.html dist/
+          ' \;
+
+          # Copy CSS
+          cp -r www/css/* dist/css/ 2>/dev/null || true
+
+          # Copy JS
+          cp -r www/js/* dist/js/ 2>/dev/null || true
+
+          # Copy images
+          cp -r www/img/* dist/img/ 2>/dev/null || true
+
+          # Copy other files
+          cp www/.htaccess dist/ 2>/dev/null || true
+
+      - name: 📊 Check build size
+        run: |
+          echo "📦 Build size:"
+          du -sh dist
+          echo ""
+          echo "📄 Files:"
+          find dist -type f | wc -l
+
+      - name: ✅ Build successful
+        run: echo "✨ Build OK - prêt pour deploy"

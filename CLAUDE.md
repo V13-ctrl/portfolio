@@ -23,34 +23,41 @@ git checkout -b feature/description-courte
 
 ### 2️⃣ Développer en local
 ```powershell
-/run portfolio    # Lance serveur à http://localhost:8080
-                  # Sert depuis www/
+/run portfolio    # Lance serveur à http://localhost:8080 (depuis www/)
 ```
 
-### 3️⃣ Committer & Pousser
+### 3️⃣ Compiler (optionnel - auto via GitHub Actions)
+```powershell
+# Compile www/ → dist/ (minify, optimize)
+.\build.ps1       # Une seule fois
+.\build.ps1 -Watch  # Mode watch (recompile à chaque changement)
+```
+
+### 4️⃣ Committer & Pousser
 ```powershell
 git add .
 git commit -m "feat: description claire des changements"
 git push -u origin feature/description-courte
 
 # ➜ Créer une PR sur GitHub (develop ← feature/...)
+# ➜ GitHub Actions compile automatiquement
 ```
 
-### 4️⃣ Fusionner dans develop
+### 5️⃣ Fusionner dans develop
 Une fois approuvée sur GitHub: Squash and merge
 
-### 5️⃣ Préparer pour production
+### 6️⃣ Merger vers production
 ```powershell
 git checkout main
 git pull origin main
 git merge --no-ff develop
-.\scripts\build.ps1    # Copie www/ optimisé vers dist/
+# ➜ GitHub Actions compile automatiquement
 git push origin main
 ```
 
-### 6️⃣ Mettre en ligne
+### 7️⃣ Mettre en ligne
 ```powershell
-.\scripts\deploy.ps1   # Upload dist/ via FTP vers le serveur
+.\scripts\deploy.ps1   # Upload dist/ via FTP
 ```
 
 ## 🔐 Configuration FTP
