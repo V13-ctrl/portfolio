@@ -1,0 +1,35 @@
+# 🔐 Configuration sensible
+scripts/ftp-config.ps1
+.env
+.env.local
+*.key
+
+# 📦 Dossiers auto-générés
+dist/
+node_modules/
+.next/
+.nuxt/
+
+# 📝 Logs & Debug
+*.log
+*.log.*
+logs/
+server.log
+
+# 🖥️ Système
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# 🔨 Build temporaire
+*.tmp
+.cache/
+.build/
+
+# 📊 IDE local settings (keep .vscode/extensions.json but not settings)
+.vscode/launch.json
+.vscode/tasks.json
+*.sublime-workspace

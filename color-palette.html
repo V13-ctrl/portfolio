@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charte des Couleurs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #07090F;
+            --bg2: #0C0F1A;
+            --surface: #111827;
+            --moon: #F0EAD6;
+            --moon-dim: #C4BAA2;
+            --gold: #B8A882;
+            --muted: #4A5168;
+            --border: rgba(240,234,214,0.08);
+            --glow: rgba(240,234,214,0.12);
+        }
+
+        [data-theme="light"] {
+            --bg: #F0EDE6;
+            --bg2: #E8E4DA;
+            --surface: #DEDAD0;
+            --moon: #1A1826;
+            --moon-dim: #3C3858;
+            --gold: #7A6840;
+            --muted: #8A8070;
+            --border: rgba(26,24,38,0.1);
+            --glow: rgba(26,24,38,0.06);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--moon);
+            font-family: 'Quicksand', sans-serif;
+            padding: 3rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .theme-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .theme-toggle button {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border);
+            background: var(--bg2);
+            color: var(--moon);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle button.active {
+            background: var(--gold);
+            color: var(--bg);
+            border-color: var(--gold);
+        }
+
+        .color-section {
+            margin-bottom: 3rem;
+        }
+
+        .color-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .color-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .color-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: rgba(240,234,214,0.3);
+        }
+
+        .color-info {
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .color-name {
+            font-weight: 600;
+            color: var(--moon);
+            margin-bottom: 0.5rem;
+            font-family: 'Audiowide', monospace;
+        }
+
+        .color-code {
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--moon-dim);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(184,168,130,0.1);
+        }
+
+        .gradient-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .gradient-example {
+            height: 200px;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .g-cyan { background: radial-gradient(ellipse 55% 70% at 10% 65%, rgba(0,220,220,.3) 0%, transparent 70%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Charte des Couleurs</h1>
+
+        <div class="theme-toggle">
+            <button class="active" onclick="setTheme('dark')">Mode Sombre</button>
+            <button onclick="setTheme('light')">Mode Clair</button>
+        </div>
+
+        <!-- MODE SOMBRE -->
+        <div class="color-section" id="dark-section">
+            <h2>Mode Sombre</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #07090F; color: #F0EAD6;">--moon</div>
+                    <div class="color-info">
+                        <div class="color-name">moon</div>
+                        <div class="color-code">#F0EAD6</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#F0EAD6')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #C4BAA2;">--moon-dim</div>
+                    <div class="color-info">
+                        <div class="color-name">moon-dim</div>
+                        <div class="color-code">#C4BAA2</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#C4BAA2')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #B8A882;">--gold</div>
+                    <div class="color-info">
+                        <div class="color-name">gold</div>
+                        <div class="color-code">#B8A882</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#B8A882')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #4A5168; color: #F0EAD6;">--muted</div>
+                    <div class="color-info">
+                        <div class="color-name">muted</div>
+                        <div class="color-code">#4A5168</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#4A5168')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #111827; color: #F0EAD6;">--surface</div>
+                    <div class="color-info">
+                        <div class="color-name">surface</div>
+                        <div class="color-code">#111827</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#111827')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #0C0F1A; color: #F0EAD6;">--bg2</div>
+                    <div class="color-info">
+                        <div class="color-name">bg2</div>
+                        <div class="color-code">#0C0F1A</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#0C0F1A')">Copier</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODE CLAIR -->
+        <div class="color-section" id="light-section" style="display: none;">
+            <h2>Mode Clair</h2>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #1A1826; color: #F0EAD6;">--moon</div>
+                    <div class="color-info">
+                        <div class="color-name">moon</div>
+                        <div class="color-code">#1A1826</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#1A1826')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #3C3858; color: #F0EAD6;">--moon-dim</div>
+                    <div class="color-info">
+                        <div class="color-name">moon-dim</div>
+                        <div class="color-code">#3C3858</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#3C3858')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #7A6840;">--gold</div>
+                    <div class="color-info">
+                        <div class="color-name">gold</div>
+                        <div class="color-code">#7A6840</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#7A6840')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #8A8070;">--muted</div>
+                    <div class="color-info">
+                        <div class="color-name">muted</div>
+                        <div class="color-code">#8A8070</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#8A8070')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #DEDAD0;">--surface</div>
+                    <div class="color-info">
+                        <div class="color-name">surface</div>
+                        <div class="color-code">#DEDAD0</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#DEDAD0')">Copier</button>
+                    </div>
+                </div>
+
+                <div class="color-card">
+                    <div class="color-swatch" style="background: #E8E4DA;">--bg2</div>
+                    <div class="color-info">
+                        <div class="color-name">bg2</div>
+                        <div class="color-code">#E8E4DA</div>
+                        <button class="copy-btn" onclick="copyToClipboard('#E8E4DA')">Copier</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GRADIENTS -->
+        <div class="gradient-section">
+            <h2>Gradients d'Animation</h2>
+            <p style="color: var(--moon-dim); margin-bottom: 1rem;">Cyan/Turquoise utilisé dans les animations</p>
+            <div class="gradient-example g-cyan">
+                Cyan Gradient
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-toggle button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            document.getElementById('dark-section').style.display = theme === 'dark' ? 'block' : 'none';
+            document.getElementById('light-section').style.display = theme === 'light' ? 'block' : 'none';
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Couleur copiée: ' + text);
+            });
+        }
+    </script>
+</body>
+</html>

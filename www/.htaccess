@@ -1,0 +1,66 @@
+# ═══════════════════════════════════════════════════════════════════
+# SÉCURITÉ SITE V13 INFOGRAPHIE — OVH Mutualisé (Version simplifiée)
+# ═══════════════════════════════════════════════════════════════════
+
+# Bloquer les fichiers de configuration shell (version OVH-compatible)
+<Files ".bash_logout">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".bash_profile">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".bashrc">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".ovhconfig">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Bloquer les fichiers sensibles
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+<Files ".git">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# ─────────────────────────────────────────────────────────────────
+# 2. EN-TÊTES DE SÉCURITÉ
+# ─────────────────────────────────────────────────────────────────
+
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────────
+# 3. CACHE ET COMPRESSION
+# ─────────────────────────────────────────────────────────────────
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────────
+# 4. INDEX PAR DÉFAUT
+# ─────────────────────────────────────────────────────────────────
+
+DirectoryIndex index.html
+Options -Indexes
