@@ -10,6 +10,10 @@ node_modules/
 .next/
 .nuxt/
 
+# 🔧 Bundles générés par esbuild
+www/js/bundle.js
+www/js/bundle.js.map
+
 # 📝 Logs & Debug
 *.log
 *.log.*

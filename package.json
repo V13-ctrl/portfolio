@@ -1,13 +1,17 @@
 {
-  "name": "portfolio",
+  "name": "portfolio-v13",
   "version": "1.0.0",
-  "description": "Organiser le développement et la mise en ligne avec FTP.",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev":   "esbuild www/js/scripts.js --bundle --format=iife --global-name=V13 --outfile=www/js/bundle.js --sourcemap --watch",
+    "serve": "esbuild www/js/scripts.js --bundle --format=iife --global-name=V13 --outfile=www/js/bundle.js --sourcemap --serve=8080 --servedir=www",
+    "build": "node scripts/build-esbuild.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
 }

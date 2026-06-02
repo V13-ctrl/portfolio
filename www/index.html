@@ -28,14 +28,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:description" content="20 ans d'expérience en UI/UX, e-commerce et créa digitale">
   <title>V13 Digital — Webmaster &amp; Webdesigner freelance · Aix-en-Provence</title>
 
-  <script src="js/security.js" defer></script>
+  <!-- Préchargement prioritaire des ressources critiques -->
+  <link rel="preload" href="js/core.js" as="script">
+  <link rel="preload" href="js/bundle.js" as="script">
+  <link rel="preload" href="css/global-style.css" as="style">
 
   <link rel="stylesheet" href="css/global-style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+  <!-- Sécurité — priorité haute, sans dépendance -->
+  <script src="js/security.js" defer></script>
+  <!-- Canvas + thème — vanilla, zéro lib, charge dès le DOM ready -->
+  <script src="js/core.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Vincent","Chatelier":"V13 Digital","jobTitle":"Webmaster & UI/UX designer","description":"20 ans d'expérience en UI/UX, e-commerce et intégration IA.","url":"https://v13digital.com/","email":"v13.infographie@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Aix-en-Provence","addressCountry":"FR"},"sameAs":["https://v13digital.com"]}
   </script>
@@ -259,12 +265,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <button class="cf-arrow cf-prev" type="button" aria-label="Projet précédent">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <figure class="cf-slide"><img src="img/projet-01.jpg"      alt="V13 Infographie — Webdesign"          decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-02.jpg"   alt="V13 Infographie — Démarque Auto"      decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-03.jpg"     alt="V13 Infographie — Allo Vitres"        decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-04.jpg"    alt="V13 Infographie — Weber Design"       decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-05.jpg" alt="V13 Infographie — Print & Packaging"  decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-06.jpg"     alt="V13 Infographie — Métal Laser"        decoding="async" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-01.jpg"      alt="V13 Infographie — Webdesign"          decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-02.jpg"   alt="V13 Infographie — Démarque Auto"      decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-03.jpg"     alt="V13 Infographie — Allo Vitres"        decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-04.jpg"    alt="V13 Infographie — Weber Design"       decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-05.jpg" alt="V13 Infographie — Print & Packaging"  decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-06.jpg"     alt="V13 Infographie — Métal Laser"        decoding="async" loading="lazy" draggable="false"></figure>
           <button class="cf-arrow cf-next" type="button" aria-label="Projet suivant">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -397,132 +403,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
  
-<script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
-<script defer src="js/scripts.js"></script>
+<script defer src="js/bundle.js"></script>
 
-<script>
-function initLetterHover(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    if (el._lhInit) return;
-    el._lhInit = true;
-
-    // Split en lettres une seule fois
-    const raw = el.textContent;
-    el.innerHTML = raw.split('').map(char =>
-      char === ' '
-        ? '<span class="lh-space"> </span>'
-        : `<span class="lh-letter">${char}</span>`
-    ).join('');
-
-    const letters = [...el.querySelectorAll('.lh-letter')];
-    const n   = letters.length;
-    const mid = (n - 1) / 2;
-    const STEP = 0.045; // secondes entre chaque lettre depuis le centre
-    const DUR  = 0.42;  // durée animation par lettre
-
-    el.addEventListener('mouseenter', () => {
-      gsap.killTweensOf([...letters, el]);
-      gsap.set(el, { scale: 1 });
-
-      let maxDelay = 0;
-
-      letters.forEach((letter, i) => {
-        const dist    = i - mid;
-        const absDist = Math.abs(dist);
-        const delay   = absDist * STEP;
-        if (delay > maxDelay) maxDelay = delay;
-
-        // Flip 3D sur l'axe de la lettre + push depuis le centre
-        const startX = dist < 0 ? 16 : -16;
-
-        gsap.fromTo(letter,
-          { x: startX, rotateY: 90, opacity: 0 },
-          { x: 0, rotateY: 0, opacity: 1, duration: DUR, delay, ease: 'back.out(1.6)', overwrite: true }
-        );
-      });
-
-      // Micro-pulse très subtil après la dernière lettre
-      gsap.fromTo(el,
-        { scale: 1 },
-        { scale: 1.018, duration: 0.07, yoyo: true, repeat: 1, ease: 'power2.inOut',
-          delay: maxDelay + DUR + 0.02, overwrite: true }
-      );
-    });
-
-    el.addEventListener('mouseleave', () => {
-      gsap.killTweensOf([...letters, el]);
-      gsap.set(el, { scale: 1, filter: 'blur(0px)' });
-      gsap.to(letters, { x: 0, scaleX: 1, opacity: 1, duration: 0.18, ease: 'power2.out', overwrite: true });
-    });
-  });
-}
-
-function initRollingLetterHover(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    if (el._lhInit) return;
-    el._lhInit = true;
-
-    const raw = el.textContent.trim();
-    el.innerHTML = raw.split('').map(char =>
-      char === ' '
-        ? '<span class="lh-space"> </span>'
-        : `<span class="lh-letter">
-             <span class="lh-letter-inner">
-               <span class="lh-letter-top">${char}</span>
-               <span class="lh-letter-bottom">${char}</span>
-             </span>
-           </span>`
-    ).join('');
-
-    const inners = el.querySelectorAll('.lh-letter-inner');
-    const n = inners.length;
-    const mid = (n - 1) / 2;
-    const maxDist = Math.max(mid, n - 1 - mid);
-
-    el.addEventListener('mouseenter', () => {
-      inners.forEach((inner, i) => {
-        const dist = i - mid;
-        const startX = -dist * 18; // Compression horizontale vers le centre vertical médian
-
-        gsap.fromTo(inner, {
-          x: startX,
-          yPercent: 0,
-          rotateX: 0
-        }, {
-          x: 0,
-          yPercent: -100,
-          rotateX: 360,
-          duration: 0.85,
-          ease: 'power2.out',
-          overwrite: true,
-          delay: Math.abs(dist) * 0.055 // Stagger symétrique depuis le centre vertical
-        });
-      });
-    });
-
-    el.addEventListener('mouseleave', () => {
-      inners.forEach((inner, i) => {
-        const dist = i - mid;
-        const delay = (maxDist - Math.abs(dist)) * 0.04; // Repli symétrique depuis les bords vers le centre
-
-        gsap.to(inner, {
-          x: 0,
-          yPercent: 0,
-          rotateX: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          overwrite: true,
-          delay: delay
-        });
-      });
-    });
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // initLetterHover('h2.section-label');
-});
-</script>
