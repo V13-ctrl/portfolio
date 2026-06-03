@@ -45,7 +45,7 @@ RewriteRule ^ - [F,L]
   Header always unset X-Powered-By
 
   # Content Security Policy (art. 32 RGPD — prévention exfiltration de données)
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t.contentsquare.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://t.contentsquare.net; frame-src https://www.googletagmanager.com; frame-ancestors 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t.contentsquare.net https://www.clarity.ms; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://www.clarity.ms; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://t.contentsquare.net https://www.clarity.ms https://e.clarity.ms; frame-src https://www.googletagmanager.com; frame-ancestors 'none'"
 </IfModule>
 
 # ── Blocage des robots scrappeurs connus ─────────────────────────────────────
