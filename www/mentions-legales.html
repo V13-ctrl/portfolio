@@ -74,7 +74,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(to right, rgba(184,168,130,.3), transparent);
+      background: linear-gradient(to right, var(--border), transparent);
     }
 
     .ml-section h3 {
@@ -104,8 +104,8 @@
       color: var(--gold);
       font-size: .75rem;
     }
-    .ml-section a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(184,168,130,.3); transition: border-color .2s, color .2s; }
-    .ml-section a:hover { color: var(--moon); border-bottom-color: rgba(240,234,214,.4); }
+    .ml-section a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color .2s, color .2s; }
+    .ml-section a:hover { color: var(--moon); border-bottom-color: var(--glow); }
 
     .ml-table {
       width: 100%;
@@ -129,7 +129,7 @@
       font-weight: 300;
       color: var(--moon-dim);
       padding: .75rem .75rem;
-      border-bottom: 1px solid rgba(240,234,214,.04);
+      border-bottom: 1px solid var(--border);
       vertical-align: top;
       line-height: 1.7;
     }
@@ -150,9 +150,9 @@
       font-weight: 600;
       letter-spacing: .08em;
       text-transform: uppercase;
-      background: rgba(184,168,130,.08);
+      background: var(--glow);
       color: var(--gold);
-      border: 1px solid rgba(184,168,130,.2);
+      border: 1px solid var(--border);
     }
 
     footer.ml-footer {
@@ -320,6 +320,5 @@
   <p>© 2026 V13 Digital — <a href="/">Retour au site</a></p>
 </footer>
 
-<script src="js/core.js" defer></script>
 </body>
 </html>
