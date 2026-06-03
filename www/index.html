@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Google Consent Mode v2 — doit précéder GTM -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage:    'denied',
+    ad_storage:           'denied',
+    ad_user_data:         'denied',
+    ad_personalization:   'denied',
+    wait_for_update:       500
+  });
+</script>
   <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -9,6 +21,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MPRS8PZP');</script>
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
+  <script>
+    (function(){
+      var c=localStorage.getItem('v13-cookie-consent');
+      if(c==='accepted'){
+        var l=document.createElement('link');l.rel='preconnect';l.href='https://www.googletagmanager.com';document.head.appendChild(l);
+        var l2=document.createElement('link');l2.rel='preconnect';l2.href='https://www.google-analytics.com';document.head.appendChild(l2);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="V13 | Webmaster & Webdesigner, 20 ans d'expérience. UI/UX, e-commerce, BigCommerce, WordPress, PrestaShop, IA. Basé à Aix-en-Provence.">
   <meta name="robots" content="index, follow">
@@ -17,69 +38,178 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="theme-color" content="#F0EDE6" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://www.v13digital.com/">
   <meta name="format-detection" content="telephone=no">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23B8A882' text-anchor='middle'%3EV13%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyMwNzA5MEYnLz48dGV4dCB4PSczMicgeT0nNDInIGZvbnQtZmFtaWx5PSdBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzI2JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjQjhBODgyJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJz5WMTM8L3RleHQ+PC9zdmc+">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.v13infographie.com/">
-  <meta property="og:title" content="V13 | Webmaster & Webdesigner freelance">
-  <meta property="og:description" content="20 ans d'expérience en UI/UX, e-commerce et créa digitale. Basé à Aix-en-Provence.">
+  <meta property="og:url" content="https://www.v13digital.com/">
+  <meta property="og:site_name" content="V13 Digital">
+  <meta property="og:title" content="V13 | Webmaster & Webdesigner">
+  <meta property="og:description" content="20 ans d'expérience en conception d'interfaces, e-commerce et intégration IA. Basé à Aix-en-Provence.">
   <meta property="og:locale" content="fr_FR">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://www.v13digital.com/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="V13 Digital — Webmaster & Webdesigner, 20 ans d'expérience, Aix-en-Provence">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="V13 | Webmaster & Webdesigner">
-  <meta name="twitter:description" content="20 ans d'expérience en UI/UX, e-commerce et créa digitale">
-  <title>V13 Digital — Webmaster &amp; Webdesigner freelance · Aix-en-Provence</title>
+  <meta name="twitter:description" content="20 ans d'expérience en conception d'interfaces, e-commerce et intégration IA">
+  <meta name="twitter:image" content="https://www.v13digital.com/img/og-cover.jpg">
+  <title>V13 Digital | Webmaster &amp; Webdesigner · Aix-en-Provence</title>
 
-  <script src="js/security.js" defer></script>
+  <!-- Préchargement prioritaire des ressources critiques -->
+  <link rel="preload" href="js/core.js" as="script">
+  <link rel="preload" href="js/gsap.min.js" as="script">
+  <link rel="preload" href="js/ScrollTrigger.min.js" as="script">
+  <link rel="preload" href="js/lenis.min.js" as="script">
+  <link rel="preload" href="js/app.js" as="script">
+  <link rel="preload" href="fonts/audiowide-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="css/global-style.css" as="style">
 
   <link rel="stylesheet" href="css/global-style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  <script>(function(){var t=localStorage.getItem('v13-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);})();</script>
+
+  <!-- Sécurité — priorité haute, sans dépendance -->
+  <script src="js/security.js" defer></script>
+  <script src="js/dynamic-title.js" defer></script>
+  <!-- Canvas + thème — vanilla, zéro lib, charge dès le DOM ready -->
+  <script src="js/core.js" defer></script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Vincent","Chatelier":"V13 Digital","jobTitle":"Webmaster & UI/UX designer","description":"20 ans d'expérience en UI/UX, e-commerce et intégration IA.","url":"https://v13digital.com/","email":"v13.infographie@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Aix-en-Provence","addressCountry":"FR"},"sameAs":["https://v13digital.com"]}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.v13digital.com/#vincent",
+        "name": "Vincent Chatelier",
+        "alternateName": "V13",
+        "jobTitle": "Webmaster & UI/UX Designer",
+        "description": "Webmaster et UI/UX Designer basé à Aix-en-Provence, 20 ans d'expérience en conception d'interfaces, e-commerce et intégration IA pour TPE/PME.",
+        "url": "https://www.v13digital.com/",
+        "email": "vincent.chatelier@v13digital.com",
+        "image": "https://www.v13digital.com/img/og-cover.jpg",
+        "knowsAbout": [
+          "UI/UX Design", "Webdesign", "E-commerce", "SEO", "HTML", "CSS", "JavaScript",
+          "WordPress", "PrestaShop", "Shopify", "Stencil", "GraphQL", "API REST",
+          "Intelligence Artificielle", "Ollama", "RGPD", "Figma", "Adobe XD",
+          "Google Analytics", "Google Ads", "Automatisation"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Aix-en-Provence",
+          "addressRegion": "Provence-Alpes-Côte d'Azur",
+          "postalCode": "13100",
+          "addressCountry": "FR"
+        },
+        "sameAs": [
+          "https://www.v13digital.com",
+          "https://www.linkedin.com/in/vincent-chatelier-628a80158"
+        ],
+        "worksFor": { "@id": "https://www.v13digital.com/#v13digital" }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.v13digital.com/#v13digital",
+        "name": "V13 Digital",
+        "url": "https://www.v13digital.com/",
+        "logo": "https://www.v13digital.com/img/og-cover.jpg",
+        "description": "Webdesign, développement frontend, e-commerce et intégration IA pour TPE/PME. Basé à Aix-en-Provence, disponible en télétravail toute France.",
+        "founder": { "@id": "https://www.v13digital.com/#vincent" },
+        "areaServed": {
+          "@type": "Country",
+          "name": "France"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Aix-en-Provence",
+          "addressRegion": "Provence-Alpes-Côte d'Azur",
+          "postalCode": "13100",
+          "addressCountry": "FR"
+        },
+        "priceRange": "Sur devis",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Services V13 Digital",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UI / UX Front End", "description": "Audit d'audience, identité visuelle, parcours client et interface utilisateurs." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce", "description": "Configuration CMS, migration de bases de données, flux articles, tracking, relances, conversion, facturation, ADV, logistique, support interne et clients." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Marketing Digital", "description": "Acquisition & fidélisation, analyse d'audience, plans de communication, identité visuelle, newsletters, réseaux sociaux, A/B testing." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IA", "description": "Code, automatisation et génératif. Claude Code, ChatGPT, Antigravity, LLM, souveraineté des données." } }
+          ]
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/vincent-chatelier-628a80158"
+        ]
+      }
+    ]
+  }
   </script>
 
-  <!-- Gestion du consentement RGPD -->
+  <!-- Gestion du consentement RGPD — CNIL compliant -->
   <script>
+    window.dataLayer = window.dataLayer || [];
+    const _CONSENT_KEY  = 'v13-cookie-consent';
+    const _CONSENT_DATE = 'v13-cookie-consent-date';
+    const _13_MONTHS_MS = 13 * 30 * 24 * 60 * 60 * 1000;
+
     window.cookieConsent = {
       init() {
-        const consent = localStorage.getItem('v13-cookie-consent');
+        // Expiration CNIL : 13 mois max
+        const savedDate = parseInt(localStorage.getItem(_CONSENT_DATE) || '0', 10);
+        if (savedDate && Date.now() - savedDate > _13_MONTHS_MS) {
+          localStorage.removeItem(_CONSENT_KEY);
+          localStorage.removeItem(_CONSENT_DATE);
+        }
+        const consent = localStorage.getItem(_CONSENT_KEY);
         if (consent === 'accepted') {
-          this.loadTrackers();
+          gtag('consent', 'update', {
+            analytics_storage:  'granted',
+            ad_user_data:       'granted',
+            ad_personalization: 'granted'
+          });
+          this.loadContentsquare();
         }
         const banner = document.getElementById('cookie-banner');
         if (banner) banner.style.display = consent ? 'none' : 'flex';
       },
       accept() {
-        localStorage.setItem('v13-cookie-consent', 'accepted');
-        this.loadTrackers();
+        localStorage.setItem(_CONSENT_KEY, 'accepted');
+        localStorage.setItem(_CONSENT_DATE, Date.now().toString());
+        gtag('consent', 'update', {
+          analytics_storage:  'granted',
+          ad_storage:         'denied',
+          ad_user_data:       'granted',
+          ad_personalization: 'granted'
+        });
+        dataLayer.push({ event: 'cookie_consent_accepted' });
+        this.loadContentsquare();
         document.getElementById('cookie-banner').style.display = 'none';
       },
       reject() {
-        localStorage.setItem('v13-cookie-consent', 'rejected');
+        localStorage.setItem(_CONSENT_KEY, 'rejected');
+        localStorage.setItem(_CONSENT_DATE, Date.now().toString());
+        gtag('consent', 'update', {
+          analytics_storage:    'denied',
+          ad_storage:           'denied',
+          ad_user_data:         'denied',
+          ad_personalization:   'denied'
+        });
+        dataLayer.push({ event: 'cookie_consent_rejected' });
         document.getElementById('cookie-banner').style.display = 'none';
       },
-      loadTrackers() {
-        this.loadGoogleAnalytics();
-        this.loadContentsquare();
-      },
-      loadGoogleAnalytics() {
-        if (window.gtag) return;
-
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-91XVLMBMNS';
-        document.head.appendChild(script);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', 'G-91XVLMBMNS');
+      // Retrait de consentement — accessible à tout moment (CNIL)
+      openBanner() {
+        localStorage.removeItem(_CONSENT_KEY);
+        localStorage.removeItem(_CONSENT_DATE);
+        const banner = document.getElementById('cookie-banner');
+        if (banner) banner.style.display = 'flex';
       },
       loadContentsquare() {
         if (!window.__cq__) {
+          const dns = document.createElement('link');
+          dns.rel = 'dns-prefetch';
+          dns.href = 'https://t.contentsquare.net';
+          document.head.appendChild(dns);
           const script = document.createElement('script');
           script.src = 'https://t.contentsquare.net/uxa/3cc2ef2bde92d.js';
           script.async = true;
@@ -95,6 +225,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MPRS8PZP"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+<noscript>
+  <div style="position:absolute;left:-9999px;top:0;font-size:0">
+    <h2>V13 Digital — Webmaster &amp; Webdesigner · Aix-en-Provence</h2>
+    <p>Vincent Chatelier, 20 ans d'expérience en UI/UX Design, e-commerce et intégration IA pour TPE/PME. Spécialiste PrestaShop, Shopify, WordPress, Stencil. Disponible en télétravail et Aix-en-Provence.</p>
+    <h2>Services</h2>
+    <ul>
+      <li>Développement frontend sur-mesure — Stencil, composants web, performances et accessibilité</li>
+      <li>Automatisation e-commerce — import et synchronisation de catalogues produits</li>
+      <li>Intégration IA locale et souveraine pour TPE/PME — RGPD-compatible</li>
+      <li>Audit SEO technique et stratégie digitale — conformité RGPD/LCEN</li>
+    </ul>
+    <h2>Compétences</h2>
+    <p>UI/UX, HTML, CSS, JavaScript, WordPress, PrestaShop, Shopify, Stencil, GraphQL, API REST, Figma, Adobe XD, Google Ads, Analytics, RGPD, Intelligence Artificielle, Ollama, SEO</p>
+    <p>Contact : vincent.chatelier@v13digital.com — Aix-en-Provence, Bouches-du-Rhône</p>
+  </div>
+</noscript>
 <!-- SVG defs pour gradients spinners -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -127,9 +274,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><a href="#contact"  class="hub-link">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <label class="theme-switch" title="Changer de thème" aria-label="Basculer light/dark mode">
+    <label class="theme-switch" title="Changer de thème">
       <svg class="switch-icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-7.54-7.54c-.44-.06-.9-.1-1.36-.1z"/></svg>
-      <input type="checkbox" id="theme-toggle">
+      <input type="checkbox" id="theme-toggle" aria-label="Basculer light/dark mode">
       <span class="switch-track"><span class="switch-thumb"></span></span>
       <svg class="switch-icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.6a1 1 0 0 1 1 1V4a1 1 0 1 1-2 0V2.6a1 1 0 0 1 1-1zm0 16.4a1 1 0 0 1 1 1v1.4a1 1 0 1 1-2 0V19a1 1 0 0 1 1-1zM2.6 11H4a1 1 0 1 1 0 2H2.6a1 1 0 1 1 0-2zm17.4 0h1.4a1 1 0 1 1 0 2H20a1 1 0 1 1 0-2zM5.05 3.64l1 1a1 1 0 0 1-1.42 1.42l-1-1A1 1 0 0 1 5.05 3.64zm12.9 12.9l1 1a1 1 0 0 1-1.42 1.42l-1-1a1 1 0 0 1 1.42-1.42zm1-12.9a1 1 0 0 1 0 1.42l-1 1a1 1 0 1 1-1.42-1.42l1-1a1 1 0 0 1 1.42 0zM6.05 16.54a1 1 0 0 1 0 1.42l-1 1a1 1 0 0 1-1.42-1.42l1-1a1 1 0 0 1 1.42 0z"/></svg>
     </label>
@@ -146,7 +293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-split-inner">
         <span class="hero-tag">Webmaster · Webdesigner expérimenté</span>
         <div class="hero-name-wrapper">
-          <h1 class="hero-name">V13</h1>
+          <h1 class="hero-name">V13<span class="sr-only"> — Webmaster &amp; Webdesigner · Aix-en-Provence, spécialiste UI/UX et e-commerce</span></h1>
         </div>
       </div>
     </div>
@@ -164,9 +311,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  
   <section id="about">
     <div class="about-center-wrapper">
-      <h2 class="section-label">About</h2>
       <div class="about-vertical-stack">
- 
+        <h2 class="section-label">About</h2>
+
         <div class="about-details">
           <div class="detail-wrapper">
             <div class="detail-outline"></div>
@@ -259,12 +406,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <button class="cf-arrow cf-prev" type="button" aria-label="Projet précédent">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
-          <figure class="cf-slide"><img src="img/projet-01.jpg"      alt="V13 Infographie — Webdesign"          decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-02.jpg"   alt="V13 Infographie — Démarque Auto"      decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-03.jpg"     alt="V13 Infographie — Allo Vitres"        decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-04.jpg"    alt="V13 Infographie — Weber Design"       decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-05.jpg" alt="V13 Infographie — Print & Packaging"  decoding="async" draggable="false"></figure>
-          <figure class="cf-slide"><img src="img/projet-06.jpg"     alt="V13 Infographie — Métal Laser"        decoding="async" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-01.webp"      alt="V13 Infographie — Webdesign"          decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-02.webp"   alt="V13 Infographie — Démarque Auto"      decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-03.webp"     alt="V13 Infographie — Miroiterie en ligne"        decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-04.webp"    alt="V13 Infographie — Weber Design"       decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-05.webp" alt="V13 Infographie — Print & Packaging"  decoding="async" loading="lazy" draggable="false"></figure>
+          <figure class="cf-slide"><img src="img/projet-06.webp"     alt="V13 Infographie — Métal Laser"        decoding="async" loading="lazy" draggable="false"></figure>
           <button class="cf-arrow cf-next" type="button" aria-label="Projet suivant">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -284,29 +431,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="service-item reveal">
       <span class="service-num">01</span>
       <div class="service-content">
-        <h3 class="service-name">Développement Frontend</h3>
-        <p class="service-desc">Intégration et customisation Stencil/Handlebars sur BigCommerce. Composants sur-mesure, performances et accessibilité.</p>
+        <h3 class="service-name">UI / UX Front End</h3>
+        <p class="service-desc">Audit d'audience, identité visuelle, parcours client et interface utilisateurs.</p>
       </div>
     </div>
     <div class="service-item reveal">
       <span class="service-num">02</span>
       <div class="service-content">
-        <h3 class="service-name">Automatisation E-commerce</h3>
-        <p class="service-desc">Scripts Google Apps Script pour import, synchronisation et gestion de catalogues produits à grande échelle.</p>
+        <h3 class="service-name">E-commerce</h3>
+        <p class="service-desc">Configuration CMS, migration de bases de données, flux articles, tracking, relances, conversion, facturation, ADV, logistique, support interne et clients.</p>
       </div>
     </div>
     <div class="service-item reveal">
       <span class="service-num">03</span>
       <div class="service-content">
-        <h3 class="service-name">Intégration IA pour TPE/PME</h3>
-        <p class="service-desc">Déploiement de solutions IA locales et souveraines — génération de contenu, images, automatisation — RGPD-compatible.</p>
+        <h3 class="service-name">Marketing Digital</h3>
+        <p class="service-desc">Acquisition &amp; fidélisation, analyse d'audience, plans de communication, identité visuelle, newsletters, réseaux sociaux, A/B testing.</p>
       </div>
     </div>
     <div class="service-item reveal">
       <span class="service-num">04</span>
       <div class="service-content">
-        <h3 class="service-name">Audit &amp; Stratégie Digitale</h3>
-        <p class="service-desc">Analyse SEO technique, conformité RGPD/LCEN, benchmark concurrentiel et recommandations actionnables.</p>
+        <h3 class="service-name">IA</h3>
+        <p class="service-desc">Code, automatisation et génératif. Claude Code, ChatGPT, Antigravity, LLM, souveraineté des données.</p>
       </div>
     </div>
   </div>
@@ -314,7 +461,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  
 <div class="divider"></div>
 
-<section id="v13-section">
+<div id="v13-section" aria-hidden="true">
   <div class="hero-name-wrapper">
     <svg class="hero-bg-animation" version="1.1" viewBox="-0.1 -0.4 274 274" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
       <defs>
@@ -346,28 +493,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         h4.9C34.4,72.1,80.4,29.1,136.6,29.1z M136.6,244.1c-56.1,0-102.2-43-107-97.9h-4.9c4.9,57.6,53.1,102.8,111.9,102.8
         c58.8,0,107-45.2,111.9-102.8h-4.9C238.8,201,192.7,244.1,136.6,244.1z"/>
     </svg>
-    <h1 class="hero-name">V13</h1>
+    <p class="hero-name" aria-hidden="true">V13</p>
   </div>
-</section>
+</div>
 
 <div class="divider"></div>
 
 <section id="contact">
   <h2 class="contact-heading reveal">Travaillons<br><em>ensemble</em></h2>
-  <p class="contact-sub reveal">Disponible.<br></p>
+  <p class="contact-sub reveal">Disponible.</p>
   <div class="contact-links reveal">
-    <a href="mailto:v13.infographie@gmail.com" class="contact-link">
-      <span class="contact-dot"></span>v13.infographie@gmail.com
+    <a href="#" class="contact-link" id="mailto-link">
+      <span class="contact-dot"></span>Contact
     </a>
-    <a href="https://codepen.io/v13_infographie" target="_blank" rel="noopener noreferrer" class="contact-link">
-      <span class="contact-dot"></span>CodePen
+    <a href="#" class="contact-link" id="linkedin-link">
+      <span class="contact-dot"></span>LinkedIn
     </a>
   </div>
 </section>
  
-<div id="cookie-banner" class="cookie-banner" role="complementary" aria-label="Consentement aux cookies">
+<!-- ── Modal projet ── -->
+<div id="pj-modal" class="pj-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pj-title">
+  <div class="pj-backdrop" data-pj-close></div>
+  <div class="pj-card">
+    <div class="pj-gallery">
+      <div class="pj-main">
+        <img id="pj-main-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" decoding="async">
+      </div>
+      <div class="pj-thumbs" id="pj-thumbs"></div>
+    </div>
+    <div class="pj-body">
+      <h2 class="pj-title" id="pj-title">Projet</h2>
+      <p class="pj-text" id="pj-text"></p>
+    </div>
+    <button class="pj-close" data-pj-close aria-label="Fermer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Gestion des cookies" aria-modal="false">
   <div class="cookie-content">
-    <p class="cookie-text">Nous utilisons Contentsquare pour analyser votre expérience et améliorer notre site. Vos données sont traitées conformément au RGPD.</p>
+    <p class="cookie-text">Ce site utilise <strong>Google Analytics 4</strong> (mesure d'audience) et <strong>Contentsquare</strong> (heatmaps comportementaux, serveur US — transfert encadré par CCT). Aucun cookie publicitaire. <a href="/mentions-legales.html#cookies" class="cookie-more-link">En savoir plus</a></p>
     <div class="cookie-actions">
       <button class="btn btn-ghost" onclick="window.cookieConsent.reject()">Refuser</button>
       <button class="btn btn-primary" onclick="window.cookieConsent.accept()">Accepter</button>
@@ -375,154 +542,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
+
 <footer>
   <p class="footer-copy">© 2026 V13 Digital</p>
-  <p class="footer-phase">Per aspera ad astra</p>
+  <div class="footer-links">
+    <a href="/mentions-legales.html" class="footer-legal-link">Mentions légales</a>
+    <button class="cookie-settings-btn" onclick="window.cookieConsent.openBanner()" aria-label="Gérer les cookies">⚙ Cookies</button>
+  </div>
 </footer>
 
-<div class="pj-modal" id="pj-modal" aria-hidden="true">
-  <div class="pj-backdrop" data-pj-close></div>
-  <div class="pj-card" role="dialog" aria-modal="true" aria-labelledby="pj-title">
-    <button class="pj-close" type="button" aria-label="Fermer" data-pj-close>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="pj-gallery">
-      <div class="pj-main"><img id="pj-main-img" src="" alt=""></div>
-      <div class="pj-thumbs" id="pj-thumbs"></div>
-    </div>
-    <div class="pj-body">
-      <h3 class="pj-title" id="pj-title"></h3>
-      <p class="pj-text" id="pj-text"></p>
-    </div>
-  </div>
-</div>
- 
-<script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
-<script defer src="js/scripts.js"></script>
-
 <script>
-function initLetterHover(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    if (el._lhInit) return;
-    el._lhInit = true;
-
-    // Split en lettres une seule fois
-    const raw = el.textContent;
-    el.innerHTML = raw.split('').map(char =>
-      char === ' '
-        ? '<span class="lh-space"> </span>'
-        : `<span class="lh-letter">${char}</span>`
-    ).join('');
-
-    const letters = [...el.querySelectorAll('.lh-letter')];
-    const n   = letters.length;
-    const mid = (n - 1) / 2;
-    const STEP = 0.045; // secondes entre chaque lettre depuis le centre
-    const DUR  = 0.42;  // durée animation par lettre
-
-    el.addEventListener('mouseenter', () => {
-      gsap.killTweensOf([...letters, el]);
-      gsap.set(el, { scale: 1 });
-
-      let maxDelay = 0;
-
-      letters.forEach((letter, i) => {
-        const dist    = i - mid;
-        const absDist = Math.abs(dist);
-        const delay   = absDist * STEP;
-        if (delay > maxDelay) maxDelay = delay;
-
-        // Flip 3D sur l'axe de la lettre + push depuis le centre
-        const startX = dist < 0 ? 16 : -16;
-
-        gsap.fromTo(letter,
-          { x: startX, rotateY: 90, opacity: 0 },
-          { x: 0, rotateY: 0, opacity: 1, duration: DUR, delay, ease: 'back.out(1.6)', overwrite: true }
-        );
-      });
-
-      // Micro-pulse très subtil après la dernière lettre
-      gsap.fromTo(el,
-        { scale: 1 },
-        { scale: 1.018, duration: 0.07, yoyo: true, repeat: 1, ease: 'power2.inOut',
-          delay: maxDelay + DUR + 0.02, overwrite: true }
-      );
-    });
-
-    el.addEventListener('mouseleave', () => {
-      gsap.killTweensOf([...letters, el]);
-      gsap.set(el, { scale: 1, filter: 'blur(0px)' });
-      gsap.to(letters, { x: 0, scaleX: 1, opacity: 1, duration: 0.18, ease: 'power2.out', overwrite: true });
-    });
+/* Patch UMD gsap : window.window est read-only en Chrome 110+ */
+try {
+  Object.defineProperty(window, 'window', {
+    get: function() { return window; },
+    set: function() {},
+    configurable: true
   });
-}
-
-function initRollingLetterHover(selector) {
-  document.querySelectorAll(selector).forEach(el => {
-    if (el._lhInit) return;
-    el._lhInit = true;
-
-    const raw = el.textContent.trim();
-    el.innerHTML = raw.split('').map(char =>
-      char === ' '
-        ? '<span class="lh-space"> </span>'
-        : `<span class="lh-letter">
-             <span class="lh-letter-inner">
-               <span class="lh-letter-top">${char}</span>
-               <span class="lh-letter-bottom">${char}</span>
-             </span>
-           </span>`
-    ).join('');
-
-    const inners = el.querySelectorAll('.lh-letter-inner');
-    const n = inners.length;
-    const mid = (n - 1) / 2;
-    const maxDist = Math.max(mid, n - 1 - mid);
-
-    el.addEventListener('mouseenter', () => {
-      inners.forEach((inner, i) => {
-        const dist = i - mid;
-        const startX = -dist * 18; // Compression horizontale vers le centre vertical médian
-
-        gsap.fromTo(inner, {
-          x: startX,
-          yPercent: 0,
-          rotateX: 0
-        }, {
-          x: 0,
-          yPercent: -100,
-          rotateX: 360,
-          duration: 0.85,
-          ease: 'power2.out',
-          overwrite: true,
-          delay: Math.abs(dist) * 0.055 // Stagger symétrique depuis le centre vertical
-        });
-      });
-    });
-
-    el.addEventListener('mouseleave', () => {
-      inners.forEach((inner, i) => {
-        const dist = i - mid;
-        const delay = (maxDist - Math.abs(dist)) * 0.04; // Repli symétrique depuis les bords vers le centre
-
-        gsap.to(inner, {
-          x: 0,
-          yPercent: 0,
-          rotateX: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          overwrite: true,
-          delay: delay
-        });
-      });
-    });
-  });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  // initLetterHover('h2.section-label');
-});
+} catch(e) {}
 </script>
+<script defer src="js/gsap.min.js"></script>
+<script defer src="js/ScrollTrigger.min.js"></script>
+<script defer src="js/lenis.min.js"></script>
+<script defer src="js/app.js"></script>
+<script>
+  document.getElementById('mailto-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    var u = 'vincent.chatelier';
+    var d = 'v13digital.com';
+    window.location.href = 'mailto:' + u + '@' + d;
+  });
+  document.getElementById('linkedin-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    var p = ['linkedin.com', 'in', 'vincent-chatelier-628a80158'];
+    window.open('https://www.' + p[0] + '/' + p[1] + '/' + p[2], '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
