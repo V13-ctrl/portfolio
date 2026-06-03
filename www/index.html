@@ -21,6 +21,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MPRS8PZP');</script>
 <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
+  <script>
+    (function(){
+      var c=localStorage.getItem('v13-cookie-consent');
+      if(c==='accepted'){
+        var l=document.createElement('link');l.rel='preconnect';l.href='https://www.googletagmanager.com';document.head.appendChild(l);
+        var l2=document.createElement('link');l2.rel='preconnect';l2.href='https://www.google-analytics.com';document.head.appendChild(l2);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="V13 | Webmaster & Webdesigner, 20 ans d'expérience. UI/UX, e-commerce, BigCommerce, WordPress, PrestaShop, IA. Basé à Aix-en-Provence.">
   <meta name="robots" content="index, follow">
@@ -53,6 +62,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preload" href="js/ScrollTrigger.min.js" as="script">
   <link rel="preload" href="js/lenis.min.js" as="script">
   <link rel="preload" href="js/app.js" as="script">
+  <link rel="preload" href="fonts/audiowide-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="css/global-style.css" as="style">
 
   <link rel="stylesheet" href="css/global-style.css">
@@ -166,6 +177,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         localStorage.setItem(_CONSENT_DATE, Date.now().toString());
         gtag('consent', 'update', {
           analytics_storage:  'granted',
+          ad_storage:         'denied',
           ad_user_data:       'granted',
           ad_personalization: 'granted'
         });
@@ -194,6 +206,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       },
       loadContentsquare() {
         if (!window.__cq__) {
+          const dns = document.createElement('link');
+          dns.rel = 'dns-prefetch';
+          dns.href = 'https://t.contentsquare.net';
+          document.head.appendChild(dns);
           const script = document.createElement('script');
           script.src = 'https://t.contentsquare.net/uxa/3cc2ef2bde92d.js';
           script.async = true;
@@ -518,7 +534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Gestion des cookies" aria-modal="false">
   <div class="cookie-content">
-    <p class="cookie-text">Ce site utilise <strong>Google Analytics 4</strong> (mesure d'audience) et <strong>Contentsquare</strong> (heatmaps) pour améliorer l'expérience. Aucun cookie publicitaire. Vous pouvez refuser sans impact sur la navigation.</p>
+    <p class="cookie-text">Ce site utilise <strong>Google Analytics 4</strong> (mesure d'audience) et <strong>Contentsquare</strong> (heatmaps comportementaux, serveur US — transfert encadré par CCT). Aucun cookie publicitaire. <a href="/mentions-legales.html#cookies" class="cookie-more-link">En savoir plus</a></p>
     <div class="cookie-actions">
       <button class="btn btn-ghost" onclick="window.cookieConsent.reject()">Refuser</button>
       <button class="btn btn-primary" onclick="window.cookieConsent.accept()">Accepter</button>
@@ -529,7 +545,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <footer>
   <p class="footer-copy">© 2026 V13 Digital</p>
-  <button class="cookie-settings-btn" onclick="window.cookieConsent.openBanner()" aria-label="Gérer les cookies">⚙ Cookies</button>
+  <div class="footer-links">
+    <a href="/mentions-legales.html" class="footer-legal-link">Mentions légales</a>
+    <button class="cookie-settings-btn" onclick="window.cookieConsent.openBanner()" aria-label="Gérer les cookies">⚙ Cookies</button>
+  </div>
 </footer>
 
 <script>

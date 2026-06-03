@@ -1,66 +1,56 @@
-# ═══════════════════════════════════════════════════════════════════
-# SÉCURITÉ SITE V13 INFOGRAPHIE — OVH Mutualisé (Version simplifiée)
-# ═══════════════════════════════════════════════════════════════════
+# ── Redirect non-www → www (canonicalisation) ────────────────────────────────
 
-# Bloquer les fichiers de configuration shell (version OVH-compatible)
-<Files ".bash_logout">
-    Order allow,deny
-    Deny from all
-</Files>
-<Files ".bash_profile">
-    Order allow,deny
-    Deny from all
-</Files>
-<Files ".bashrc">
-    Order allow,deny
-    Deny from all
-</Files>
-<Files ".ovhconfig">
-    Order allow,deny
-    Deny from all
-</Files>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^v13digital\.com$ [NC]
+  RewriteRule ^ https://www.v13digital.com%{REQUEST_URI} [R=301,L]
+</IfModule>
 
-# Bloquer les fichiers sensibles
-<Files ".env">
-    Order allow,deny
-    Deny from all
-</Files>
-<Files ".git">
-    Order allow,deny
-    Deny from all
-</Files>
+# ── Sécurité générale ──────────────────────────────────────────────────────────
 
-# ─────────────────────────────────────────────────────────────────
-# 2. EN-TÊTES DE SÉCURITÉ
-# ─────────────────────────────────────────────────────────────────
+# Désactive la liste des répertoires
+Options -Indexes
+
+# Masque la signature Apache
+ServerSignature Off
+
+# ── Protection email & LinkedIn ───────────────────────────────────────────────
+
+# Bloque les requêtes dont l'URL contient l'adresse e-mail
+RewriteEngine On
+RewriteCond %{QUERY_STRING} vincent\.chatelier@v13digital\.com [NC]
+RewriteRule ^ - [F,L]
+
+# Bloque les requêtes dont l'URL contient le profil LinkedIn
+RewriteCond %{QUERY_STRING} vincent-chatelier-628a80158 [NC]
+RewriteRule ^ - [F,L]
+
+# ── En-têtes de sécurité ──────────────────────────────────────────────────────
 
 <IfModule mod_headers.c>
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-XSS-Protection "1; mode=block"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # Empêche les moteurs de recherche d'indexer les données sensibles via le referrer
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Empêche le sniffing de type MIME
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Interdit l'affichage dans un iframe (clickjacking)
+  Header always set X-Frame-Options "DENY"
+
+  # Active la protection XSS des anciens navigateurs
+  Header always set X-XSS-Protection "1; mode=block"
+
+  # Retire l'en-tête Server pour ne pas exposer la version
+  Header unset Server
+  Header always unset X-Powered-By
+
+  # Content Security Policy (art. 32 RGPD — prévention exfiltration de données)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://t.contentsquare.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://t.contentsquare.net; frame-src https://www.googletagmanager.com; frame-ancestors 'none'"
 </IfModule>
 
-# ─────────────────────────────────────────────────────────────────
-# 3. CACHE ET COMPRESSION
-# ─────────────────────────────────────────────────────────────────
+# ── Blocage des robots scrappeurs connus ─────────────────────────────────────
 
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP_USER_AGENT} (EmailCollector|EmailSiphon|EmailWolf|ExtractorPro|CherryPicker) [NC]
+  RewriteRule ^ - [F,L]
 </IfModule>
-
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType image/jpeg "access plus 30 days"
-    ExpiresByType image/png "access plus 30 days"
-    ExpiresByType image/gif "access plus 30 days"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType text/css "access plus 1 year"
-</IfModule>
-
-# ─────────────────────────────────────────────────────────────────
-# 4. INDEX PAR DÉFAUT
-# ─────────────────────────────────────────────────────────────────
-
-DirectoryIndex index.html
-Options -Indexes
